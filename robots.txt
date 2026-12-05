@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /facts/check-your-email/
+Disallow: /facts/confirmed/
+Disallow: /facts/secret-chapter-q7m4/
+Disallow: /sample/check-your-email/
+Disallow: /sample/confirmed/
+Disallow: /sample/your-sample-h3v8/
+
+Sitemap: https://oddlarkpress.com/sitemap.xml

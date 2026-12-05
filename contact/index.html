@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Contact · Oddlark Press</title>
+<meta name="description" content="Questions about our books, a fact that has changed, or classroom use? Write to Oddlark Press.">
+<link rel="canonical" href="https://oddlarkpress.com/contact/">
+<meta property="og:title" content="Contact · Oddlark Press">
+<meta property="og:description" content="Questions about our books, a fact that has changed, or classroom use? Write to Oddlark Press.">
+<meta property="og:image" content="https://oddlarkpress.com/assets/og-image.jpg">
+<meta property="og:url" content="https://oddlarkpress.com/contact/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png?v=1">
+<link rel="apple-touch-icon" href="/assets/icon-180.png?v=1">
+<link rel="manifest" href="/site.webmanifest?v=1">
+<meta name="theme-color" content="#EF7766">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caladea:wght@700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Oddlark Press home"><img src="/assets/bird.png" alt="" width="330" height="250"><span class="name">Oddlark Press<small>For kids who wonder why.</small></span></a>
+    <nav class="main" aria-label="Main">
+      <a href="/collections/">Books</a>
+      <a href="/how-we-check-facts/">How we check facts</a>
+      <a href="/for-grown-ups/">For grown-ups</a>
+      <a class="cta" href="/sample/">Free sample</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="band coral"><div class="narrow" style="padding:44px 0 6px"><h1 class="title">Say <span class="big">hello</span></h1><p class="lead">Questions about the books, a fact that has changed, a broken link or an idea for a new book: we read every message.</p></div></section>
+<div class="edge coral-bottom" aria-hidden="true"></div>
+<div class="narrow">
+  <!-- Sent through FormSubmit to hello@oddlarkpress.com. The first message triggers an activation email that must be confirmed once. -->
+  <form class="contact card" id="contact-form" method="POST" action="https://formsubmit.co/hello@oddlarkpress.com" novalidate>
+    <div class="row">
+      <label>Your name<input type="text" name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Your email<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+    </div>
+    <label>Message<textarea name="message" rows="6" maxlength="3000" required placeholder="Questions, ideas, a fact that has changed…"></textarea></label>
+    <input type="hidden" name="_subject" value="New message from oddlarkpress.com">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="small">Grown-ups only, please: if you're under 18, ask a grown-up to write for you. See our <a href="/privacy/">privacy policy</a>.</p>
+    <button class="btn coral" type="submit">Send message</button>
+    <span class="note" id="contact-note" role="alert"></span>
+  </form>
+</div>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  if (!this.getAttribute('action')) { e.preventDefault(); document.getElementById('contact-note').textContent = 'Preview only: this form is not connected yet.'; }
+});
+</script>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <p class="motto">Oddlark Press<br>For kids who wonder why.</p>
+      <p>Illustrated fact books for curious kids. Every fact checked against at least two trustworthy sources.</p>
+    </div>
+    <ul>
+      <li><a href="/collections/">All collections</a></li>
+      <li><a href="/collections/amazing-facts/">Amazing Facts collection</a></li>
+      <li><a href="/books/amazing-facts-for-smart-girls/">Amazing Facts for Smart Girls</a></li>
+      <li><a href="/facts/">Sources &amp; secret chapter</a></li>
+      <li><a href="/sample/">Free sample</a></li>
+    </ul>
+    <ul>
+      <li><a href="/how-we-check-facts/">How we check facts</a></li>
+      <li><a href="/for-grown-ups/">For grown-ups</a></li>
+      <li><a href="/about/">About us</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+    </ul>
+    <p class="legal">© 2026 Oddlark Press · oddlarkpress.com</p>
+  </div>
+</footer>
+<dialog class="zoom" id="zoom"><img alt=""></dialog>
+<script>
+// Click any "Look inside" page to see it bigger; click again or press Esc to close.
+document.querySelectorAll('.peek img').forEach(function (img) {
+  img.addEventListener('click', function () { var d = document.getElementById('zoom'); d.querySelector('img').src = img.dataset.full || img.src; d.querySelector('img').alt = img.alt; d.showModal(); });
+});
+document.getElementById('zoom').addEventListener('click', function () { this.close(); });
+</script>
+</body>
+</html>
