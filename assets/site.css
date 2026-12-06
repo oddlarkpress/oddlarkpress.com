@@ -43,14 +43,14 @@ h3 .dot, .dot { display: inline-block; width: .42em; height: .42em; border-radiu
 header.site { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
 header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 74px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.brand img { width: 62px; }
+.brand img { width: 210px; height: auto; }
 .brand .name { font-family: var(--serif); font-weight: 700; font-size: 1.45rem; letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
 .brand .name small { display: block; font-family: var(--hand); font-size: 1.05rem; letter-spacing: .08em; color: var(--coral-dk); }
 nav.main { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 nav.main a { font-family: var(--hand); font-weight: 700; font-size: 1.35rem; text-transform: uppercase; text-decoration: none; color: var(--ink); padding: .1em .55em; border-radius: 999px; }
 nav.main a:hover, nav.main a[aria-current] { background: var(--cream); }
 nav.main a.cta { background: var(--coral); color: #fff; }
-@media (max-width: 760px) { nav.main a:not(.cta) { display: none; } .brand .name { font-size: 1.15rem; } }
+@media (max-width: 760px) { nav.main a:not(.cta) { display: none; } .brand img { width: 165px; } }
 
 /* Bands and brush edges cut from the book's pages */
 .band { position: relative; }
@@ -140,7 +140,7 @@ dialog.zoom::backdrop { background: rgba(10, 20, 24, .82); }
 .mock .k { font-family: var(--hand); font-weight: 700; font-size: 1.5rem; letter-spacing: .08em; color: var(--ink); }
 .mock .t { font-family: var(--hand); font-weight: 700; font-size: 2.3rem; color: var(--ink); line-height: .95; text-transform: uppercase; }
 .mock .t .big { display: block; color: #fff; font-size: 1.5em; }
-.mock img { width: 120px; align-self: flex-end; background: var(--paper); border-radius: 50%; padding: 10px; }
+.mock img { width: 110px; align-self: flex-end; }
 .mock .stamp { position: absolute; top: 18px; right: -34px; transform: rotate(35deg); background: var(--mustard); color: var(--ink); font-family: var(--hand); font-weight: 700; font-size: 1.1rem; padding: 2px 40px; }
 
 /* Sources */
@@ -190,7 +190,7 @@ details.src summary { font-size: 1.9rem; }
 ol.steps h2 { font-size: 2rem; }
 /* Contrast: lead text on coral sits on a light card; icons painted on white paper blend into cream/mustard. */
 .band.coral .lead { color: var(--ink); background: rgba(255,255,255,.9); padding: .7em 1em; border-radius: 14px; }
-.card img.icon, .collection.soon img, img.blend, .mock img { mix-blend-mode: multiply; }
+.card img.icon, .collection.soon img, img.blend { mix-blend-mode: multiply; }
 .mock img { background: transparent; padding: 0; }
 /* Collections hub: four-up grid, the book "shelf" inside a collection card, breadcrumb */
 .grid.four { grid-template-columns: repeat(4, 1fr); }
