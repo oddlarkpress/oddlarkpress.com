@@ -69,7 +69,7 @@
 </div>
 <script>
 (function () {
-  var ASIN = ''; // e.g. 'B0XXXXXXXX' once the paperback is live
+  var ASIN = 'B0HV2YTH59'; // hardcover for now; switch to the paperback ASIN when it goes live
   if (!ASIN) return;
   var make = function (host) { return 'https://' + host + '/review/create-review?asin=' + ASIN; };
   var us = document.getElementById('review-us'); us.href = make('www.amazon.com'); us.removeAttribute('aria-disabled');
