@@ -309,12 +309,11 @@
         <li>10 pages to read on screen or print (US Letter or A4), free for home and class</li>
       </ul>
       <p class="small" style="color:var(--ink)">It's free for every reader, whether or not you leave a review. We only ask for a grown-up's email.</p>
-      <!-- BREVO: NOT CONNECTED YET. Needs its own list and double opt-in form, like list #5 of book 1
-           (suggested name "ODDLARK · Barn Buddies QR (book 2)"). Set action= to the form URL.
+      <!-- BREVO (connected 10 Dec 2026): form "ODDLARK · Barn Buddies QR" -> list #7 "ODDLARK · Barn Buddies (QR)",
+           double opt-in with templates "ODDLARK · DOI Barn Buddies" (#11) and "ODDLARK · Final Barn Buddies" (#12).
            After submit Brevo redirects to /horses/check-your-email/, after confirming to /horses/confirmed/;
-           the delivery email links to /horses/secret-chapter-r5n8/.
-           While action="" the script below shows "Preview only" and sends nothing. -->
-      <form class="optin" id="gift-form" method="POST" action="" novalidate>
+           the delivery email links to /horses/secret-chapter-r5n8/. -->
+      <form class="optin" id="gift-form" method="POST" action="https://754aff81.sibforms.com/serve/MUIFAL5DqbO_3uU4H6ue6iSqYNC1WnDjFfTIFLnFVw6XuBc2pmVroBjaeWeTBpCLOHg5ngk9qKFLlzlhN83lSxGnvYzGFyfkYzgqMtrQ4MUyO6V0pPonFhR4iSPnOOvfWZKarn3DtkCK3Kz2dBbZ1T8kFkwqbOyWuhdR2nWc2vDarbKqeRTEvSR7Bevotgu0ttvTARmAiyeqX-A9Jg==" novalidate>
         <label class="field" for="gift-email">Grown-up's email</label>
         <input id="gift-email" name="EMAIL" type="email" autocomplete="email" placeholder="you@example.com" required>
         <label class="consent">
