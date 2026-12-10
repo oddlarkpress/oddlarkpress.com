@@ -19,12 +19,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caladea:wght@700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 </head>
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Oddlark Press home"><img src="/assets/oddlark-press.svg?v=2" alt="Oddlark Press · For kids who wonder why" width="620" height="166"></a>
+    <a class="brand tab" href="/" aria-label="Oddlark Press home"><img src="/assets/oddlark-tab.svg?v=1" alt="Oddlark Press · For kids who wonder why" width="698" height="226"></a>
     <nav class="main" aria-label="Main">
       <a href="/collections/">Books</a>
       <a href="/how-we-check-facts/">How we check facts</a>
@@ -34,21 +34,101 @@
   </div>
 </header>
 <main>
-<section class="band coral">
-  <div class="wrap hero">
-    <div>
-      <span class="chip">For kids who wonder why</span>
-      <h1 class="title">Facts so amazing <span class="big">we checked them twice</span></h1>
-      <p class="lead">Illustrated fact books for curious kids aged 8–12. Every fact comes from at least two trustworthy sources: science journals, universities, museums and space agencies. And every source is online.</p>
-      <div class="btns">
-        <a class="btn" href="/collections/">See the books</a>
-        <a class="btn white" href="/sample/">Free sample</a>
+<!-- HOME HERO (10 Dec 2026): one tab per book, each with its 5 A+ images in a carousel (like the Wacky Worlds home).
+     To add a book: copy one .hb panel and one tab button, give them a new id, and put its 5 A+ images in /assets/hero/ (1600 x 990). -->
+<section class="home-hero" aria-label="Our books">
+  <div class="wrap">
+    <div class="book-switch" role="tablist" aria-label="Choose a book">
+      <button type="button" role="tab" id="tab-facts" aria-controls="hb-facts" aria-selected="true">Book 1 · Amazing Facts</button>
+      <button type="button" role="tab" id="tab-horses" aria-controls="hb-horses" aria-selected="false" tabindex="-1">Book 2 · Horse Facts <span class="soon">Coming soon</span></button>
+    </div>
+
+    <div class="hb" id="hb-facts" role="tabpanel" aria-labelledby="tab-facts">
+      <div class="hero-car" role="region" aria-roledescription="carousel" aria-label="Amazing Facts for Smart Girls, a look inside">
+        <div class="hero-track" tabindex="0">
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 5"><img src="/assets/hero/facts-1.jpg" alt="Ready to know more than the grown-ups? 300+ weird and wonderful facts for girls ages 8 to 12" width="1600" height="990" fetchpriority="high"></div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 5"><img src="/assets/hero/facts-2.jpg" alt="Look inside: full colour on all 152 pages" width="1600" height="990" loading="lazy"></div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 5"><img src="/assets/hero/facts-3.jpg" alt="Stump your grown-up: 10 quizzes and 10 experiments" width="1600" height="990" loading="lazy"></div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="4 of 5"><img src="/assets/hero/facts-4.jpg" alt="Wait, is that true? Yes, really: every fact checked against two real sources" width="1600" height="990" loading="lazy"></div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="5 of 5"><img src="/assets/hero/facts-5.jpg" alt="This book began at bedtime, made for curious girls" width="1600" height="990" loading="lazy"></div>
+        </div>
+        <button type="button" class="hero-nav prev" aria-label="Previous picture"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="hero-nav next" aria-label="Next picture"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="hero-dots"></div>
+      </div>
+      <div class="hero-text">
+        <div class="chips"><span class="chip coral">Book 1 · Out now</span><span class="chip line">Ages 8–12</span></div>
+        <h1 class="hb-title">Amazing Facts <span class="big">for Smart Girls</span></h1>
+        <p class="hb-lead">300+ weird and wonderful true facts about animals, space, the ocean, the human body and the girls who changed the world. Every fact checked against two real sources.</p>
+        <div class="btns"><a class="btn coral" href="https://www.amazon.com/dp/B0HV3Z1163" rel="noopener">Get it on Amazon</a><a class="btn outline" href="/sample/">Free sample</a></div>
+        <p class="hb-facts">152 pages · 10 chapters · 10 quizzes · 10 experiments · Full colour</p>
+        <a class="hb-more" href="/books/amazing-facts-for-smart-girls/">Everything about Book 1 →</a>
       </div>
     </div>
-    <a href="/books/amazing-facts-for-smart-girls/"><img class="cover" src="/assets/cover-front.jpg" alt="Cover of Amazing Facts for Smart Girls: a girl asleep on a teal rug, hugging a rabbit" width="900" height="1350"></a>
+
+    <div class="hb" id="hb-horses" role="tabpanel" aria-labelledby="tab-horses" hidden>
+      <div class="hero-car" role="region" aria-roledescription="carousel" aria-label="Amazing Horse Facts for Smart Girls, a look inside">
+        <div class="hero-track" tabindex="0">
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 5"><img src="/assets/hero/horses-1.jpg" alt="Ready to know more than the grown-ups? 300+ weird and wonderful facts for girls who love horses" width="1600" height="990" loading="lazy"></div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 5"><img src="/assets/hero/horses-2.jpg" alt="Look inside: full colour on all 152 pages, with the golden Akhal-Teke horse" width="1600" height="990" loading="lazy"></div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 5"><img src="/assets/hero/horses-3.jpg" alt="Stump your grown-up: a quiz, an experiment and three questions after every chapter" width="1600" height="990" loading="lazy"></div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="4 of 5"><img src="/assets/hero/horses-4.jpg" alt="Wait, is that true? Horseshoe nails don't hurt, island ponies look chubby from salty grass, a foal was born from cells frozen in 1980" width="1600" height="990" loading="lazy"></div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="5 of 5"><img src="/assets/hero/horses-5.jpg" alt="10 chapters, 10 heroines: women who made horse history" width="1600" height="990" loading="lazy"></div>
+        </div>
+        <button type="button" class="hero-nav prev" aria-label="Previous picture"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="hero-nav next" aria-label="Next picture"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="hero-dots"></div>
+      </div>
+      <div class="hero-text">
+        <div class="chips"><span class="chip mustard">Book 2 · Coming soon</span><span class="chip line">Ages 8–12</span></div>
+        <h2 class="hb-title">Amazing Horse Facts <span class="big">for Smart Girls</span></h2>
+        <p class="hb-lead">300+ weird and wonderful true facts for girls who love horses: golden horses, ponies that eat salty grass, foals, barn buddies and the women who made horse history.</p>
+        <!-- AMAZON: when book 2 is out, swap this button for "Get it on Amazon" with its ASIN. -->
+        <div class="btns"><a class="btn coral" href="/sample/">Tell me when it's out</a></div>
+        <p class="hb-facts">152 pages · 10 chapters · 10 quizzes · 10 experiments · Full colour</p>
+      </div>
+    </div>
   </div>
 </section>
-<div class="edge coral-bottom" aria-hidden="true"></div>
+
+<script>
+// Home hero: book tabs + one swipeable carousel per book (arrows on desktop, dots everywhere).
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.book-switch [role=tab]'));
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    var p = document.getElementById(tab.getAttribute("aria-controls")).querySelector(".hero-car"); if (p && p.mark) p.mark();
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  [].forEach.call(document.querySelectorAll('.hero-car'), function (car) {
+    var track = car.querySelector('.hero-track'), slides = track.children, dotsBox = car.querySelector('.hero-dots'), dots = [];
+    [].forEach.call(slides, function (s, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Picture ' + (i + 1));
+      b.appendChild(document.createElement('span'));
+      b.addEventListener('click', function () { go(i); });
+      dotsBox.appendChild(b); dots.push(b);
+    });
+    function current() { var w = track.clientWidth; return w ? Math.round(track.scrollLeft / w) : 0; }
+    function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
+    function mark() { var c = current(); dots.forEach(function (d, i) { d.setAttribute('aria-current', i === c); }); }
+    car.querySelector('.prev').addEventListener('click', function () { go(current() - 1); });
+    car.querySelector('.next').addEventListener('click', function () { go(current() + 1); });
+    var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(mark, 60); });
+    car.mark = mark; mark();
+  });
+})();
+</script>
 
 <section class="pad">
   <div class="wrap">
