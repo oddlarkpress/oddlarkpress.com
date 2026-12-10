@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Thank you for reading! · Oddlark Press</title>
+<meta name="description" content="Tell other families what your reader honestly thought of Amazing Horse Facts for Smart Girls.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://oddlarkpress.com/horses/review/">
+<meta property="og:title" content="Thank you for reading! · Oddlark Press">
+<meta property="og:description" content="Tell other families what your reader honestly thought of Amazing Horse Facts for Smart Girls.">
+<meta property="og:image" content="https://oddlarkpress.com/assets/og-image.jpg">
+<meta property="og:url" content="https://oddlarkpress.com/horses/review/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png?v=3">
+<link rel="apple-touch-icon" href="/assets/icon-180.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<meta name="theme-color" content="#972A13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caladea:wght@700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Oddlark Press home"><img src="/assets/oddlark-press.svg?v=2" alt="Oddlark Press · For kids who wonder why" width="620" height="166"></a>
+    <nav class="main" aria-label="Main">
+      <a href="/collections/">Books</a>
+      <a href="/how-we-check-facts/">How we check facts</a>
+      <a href="/for-grown-ups/">For grown-ups</a>
+      <a class="cta" href="/sample/">Free sample</a>
+    </nav>
+  </div>
+</header>
+<main>
+<!-- QR 2, printed on page 150 of book 2: oddlarkpress.com/horses/review. A short thank-you, then the Amazon review form.
+     Amazon rules: ask for HONEST reviews only, never only positive ones, and never offer anything in return. -->
+<section class="band coral"><div class="narrow" style="padding:44px 0 6px">
+  <span class="chip">For grown-ups</span>
+  <h1 class="title">Thank you <span class="big">for reading!</span></h1>
+  <p class="lead">We hope <em>Amazing Horse Facts for Smart Girls</em> started a few "but why?" conversations at your house. If you have two minutes, tell other families what you and your reader honestly thought: what worked and what didn't. Honest reviews, glowing or not, help parents choose and help us make the next book better.</p>
+</div></section>
+<div class="edge coral-bottom" aria-hidden="true"></div>
+<div class="narrow">
+  <div class="card center" style="margin-top:10px">
+    <h2 class="section" style="margin-bottom:.2em">Write an <span class="big">honest review</span></h2>
+    <p>Amazon reviews are written from a grown-up's account. Not sure what to say? These help other families most:</p>
+    <ul class="tips">
+      <li><b>Ask your reader</b> which horse fact they told someone else about.</li>
+      <li><b>Say who it suits:</b> your reader's age and how you used it (bedtime, car trips, the barn, class).</li>
+      <li><b>Mention anything you didn't like.</b> It helps other parents, and it helps us fix it.</li>
+    </ul>
+    <!-- ASIN PENDING: book 2 has no ASIN yet. On launch day put the paperback ASIN in the script below
+         (the button stays disabled until then). -->
+    <p><a class="btn coral" id="review-us" href="#" aria-disabled="true">Review on Amazon.com</a></p>
+    <p class="small">Bought it in another store?
+      <a class="review-alt" data-host="www.amazon.co.uk" href="#">UK</a> ·
+      <a class="review-alt" data-host="www.amazon.ca" href="#">Canada</a> ·
+      <a class="review-alt" data-host="www.amazon.de" href="#">Germany</a> ·
+      <a class="review-alt" data-host="www.amazon.es" href="#">Spain</a></p>
+    <p class="small" id="review-note">The review link opens on launch day.</p>
+    <p class="small">We never offer anything in return for a review. The secret chapter is free for every reader, whether or not you leave one.</p>
+  </div>
+  <div class="grid two" style="margin-top:28px;align-items:center">
+    <img src="/assets/art/titulo_conejo.jpg" alt="A little rabbit next to a pile of books" width="900" height="1195" style="max-width:260px;margin-inline:auto">
+    <div><h3>Got a question or found a mistake?</h3><p>We'd love to hear it directly too. <a href="/contact/">Write to us</a>: we read every message.</p><p><a href="/horses/">Horse sources &amp; secret chapter</a></p></div>
+  </div>
+</div>
+<script>
+(function () {
+  var ASIN = ''; // PENDING: paperback ASIN of Amazing Horse Facts for Smart Girls (book 2), set on launch day
+  if (!ASIN) return;
+  var make = function (host) { return 'https://' + host + '/review/create-review?asin=' + ASIN; };
+  var us = document.getElementById('review-us'); us.href = make('www.amazon.com'); us.removeAttribute('aria-disabled');
+  document.querySelectorAll('.review-alt').forEach(function (a) { a.href = make(a.dataset.host); });
+  document.getElementById('review-note').textContent = '';
+})();
+</script>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <p class="motto">Oddlark Press<br>For kids who wonder why.</p>
+      <p>Illustrated fact books for curious kids. Every fact checked against at least two trustworthy sources.</p>
+    </div>
+    <ul>
+      <li><a href="/collections/">All collections</a></li>
+      <li><a href="/collections/amazing-facts/">Amazing Facts collection</a></li>
+      <li><a href="/books/amazing-facts-for-smart-girls/">Amazing Facts for Smart Girls</a></li>
+      <li><a href="/facts/">Sources &amp; secret chapter</a></li>
+      <li><a href="/sample/">Free sample</a></li>
+    </ul>
+    <ul>
+      <li><a href="/how-we-check-facts/">How we check facts</a></li>
+      <li><a href="/for-grown-ups/">For grown-ups</a></li>
+      <li><a href="/about/">About us</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+    </ul>
+    <p class="legal">© 2026 Oddlark Press · oddlarkpress.com</p>
+  </div>
+</footer>
+<dialog class="zoom" id="zoom"><img alt=""></dialog>
+<script>
+// Click any "Look inside" page to see it bigger; click again or press Esc to close.
+document.querySelectorAll('.peek img').forEach(function (img) {
+  img.addEventListener('click', function () { var d = document.getElementById('zoom'); d.querySelector('img').src = img.dataset.full || img.src; d.querySelector('img').alt = img.alt; d.showModal(); });
+});
+document.getElementById('zoom').addEventListener('click', function () { this.close(); });
+</script>
+</body>
+</html>
