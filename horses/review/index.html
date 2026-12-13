@@ -52,8 +52,7 @@
       <li><b>Say who it suits:</b> your reader's age and how you used it (bedtime, car trips, the barn, class).</li>
       <li><b>Mention anything you didn't like.</b> It helps other parents, and it helps us fix it.</li>
     </ul>
-    <!-- ASIN PENDING: book 2 has no ASIN yet. On launch day put the paperback ASIN in the script below
-         (the button stays disabled until then). -->
+    <!-- Paperback ASIN B0HVXD4G3N (hardcover B0HVXHH1T2), set 13 Dec 2026. -->
     <p><a class="btn coral" id="review-us" href="#" aria-disabled="true">Review on Amazon.com</a></p>
     <p class="small">Bought it in another store?
       <a class="review-alt" data-host="www.amazon.co.uk" href="#">UK</a> ·
@@ -70,7 +69,7 @@
 </div>
 <script>
 (function () {
-  var ASIN = ''; // PENDING: paperback ASIN of Amazing Horse Facts for Smart Girls (book 2), set on launch day
+  var ASIN = 'B0HVXD4G3N'; // paperback of Amazing Horse Facts for Smart Girls (book 2); hardcover is B0HVXHH1T2
   if (!ASIN) return;
   var make = function (host) { return 'https://' + host + '/review/create-review?asin=' + ASIN; };
   var us = document.getElementById('review-us'); us.href = make('www.amazon.com'); us.removeAttribute('aria-disabled');
