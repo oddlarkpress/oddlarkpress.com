@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="21.2mm" height="21.8597216mm" viewBox="0 0 43.64191 45" role="img" aria-labelledby="nombre descripcion">
+  <title id="nombre">Oddlark · Esquina inferior derecha con curvatura</title>
+  <desc id="descripcion">Pliegue granate con remates curvos y sombra de contacto sobre una página blanca opaca. Alinear los bordes inferior y derecho con los bordes de la página. El resto del gráfico es transparente.</desc>
+  <defs><linearGradient id="Contacto" gradientUnits="userSpaceOnUse" x1="43.64191" y1="0" x2="45.4162895" y2="1.3835018"><stop offset="0" stop-color="#53382D" stop-opacity=".26"/><stop offset=".45" stop-color="#53382D" stop-opacity=".095"/><stop offset="1" stop-color="#53382D" stop-opacity="0"/></linearGradient></defs>
+  <path id="Pagina_blanca" fill="#FFFFFF" d="M43.64191 0 C43.55191 2.04 40.78 3.28 38.22 6.56 L13.59 38.15 C11.04 41.42 10.96 44.91 8.55495 45 H43.64191 Z"/>
+  <path id="Sombra_de_contacto" fill="url(#Contacto)" d="M43.64191 0 C43.64191 2.1 40.96714 3.43047 38.41535 6.70321 L13.78151 38.29679 C11.22972 41.56953 11.00495 45 8.55495 45 H43.64191 Z"/>
+  <path id="Doblez" fill="#641C16" d="M43.64191 0 C43.64191 2.1 40.96714 3.43047 38.41535 6.70321 L13.78151 38.29679 C11.22972 41.56953 11.00495 45 8.55495 45 C10.20495 38.7 3 21.7 0 10.97196 C13.9 8.85 40.9 5.9 43.64191 0 Z"/>
+</svg>

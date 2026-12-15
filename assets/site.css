@@ -249,3 +249,100 @@ header.site .wrap { min-height: 70px; }
 .hb-more { align-self: flex-start; font-weight: 800; color: var(--teal); text-underline-offset: 3px; }
 @media (max-width: 760px) { .home-hero { padding: 30px 0 34px; } .hb { gap: 18px; } .hero-text { gap: 12px; } }
 @media (prefers-reduced-motion: reduce) { .hero-dots button span, .hero-nav, .book-switch [role=tab] { transition: none; } }
+
+/* ---------- 15 Dec 2026 · Brand home and collections (one colour per collection, set as --c from _build/catalog/) ---------- */
+:root { --teja: #972A13; --granate: #641C16; --marfil: #FDF6E6; --gold: #F3B74A; }
+nav.main a.cta { background: var(--teja); }
+.btn.teja { background: var(--teja); border-color: var(--teja); color: #fff; }
+.chip.teja { background: var(--teja); color: #fff; }
+/* The curved corner of the covers (manual de identidad): bottom right of a band or a card */
+.fold { position: relative; overflow: hidden; }
+.fold::after { content: ""; position: absolute; right: 0; bottom: 0; width: var(--fold, 64px); aspect-ratio: 43.64 / 45; background: url(/assets/brand/fold.svg) no-repeat right bottom / 100% 100%; pointer-events: none; }
+/* Brand hero (home, /collections/) */
+.brand-hero { background: var(--marfil); --fold: 110px; }
+.brand-hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 36px; align-items: center; padding: 56px 0 70px; }
+.brand-hero.slim .wrap { grid-template-columns: 1fr; padding: 48px 0 56px; }
+.brand-hero h1 { font-family: var(--hand); font-weight: 700; font-size: clamp(2.8rem, 6.4vw, 4.8rem); text-transform: uppercase; line-height: .95; color: var(--ink); margin: 0 0 .3em; }
+.brand-hero h1 .big { display: block; color: var(--teja); font-size: 1.22em; }
+.brand-hero .btns { margin-top: 22px; }
+.kicker { font: 800 .78rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--teja); margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+.kicker img { width: 22px; flex: none; }
+.fan { position: relative; height: 420px; }
+.fan > img, .fan > .cv { position: absolute; width: min(205px, 40%); border-radius: 6px; box-shadow: 0 16px 34px rgba(0,0,0,.22); }
+.fan > :nth-child(1) { left: 2%; top: 70px; transform: rotate(-9deg); }
+.fan > :nth-child(2) { left: 21%; top: 28px; transform: rotate(-3deg); }
+.fan > :nth-child(3) { left: 40%; top: 12px; transform: rotate(3deg); }
+.fan > :nth-child(4) { left: 59%; top: 52px; transform: rotate(9deg); }
+/* Provisional cover: the title of the cover sketch on the collection colour, with the ivory feather */
+.cv { aspect-ratio: 2 / 3; background: var(--c, #1F3E8C); border-radius: 6px; display: flex; flex-direction: column; --fold: 34px; }
+.cv > img { width: 100%; border-radius: 6px 6px 0 0; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+.cv .soon { margin: auto; display: grid; justify-items: center; gap: 6px; color: var(--marfil); font: 800 .72rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; text-align: center; padding: 0 10px 16%; }
+.cv .soon img { width: 30px; }
+.cv .soon:empty { display: none; }
+/* Collection doors */
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; }
+.door { --fold: 72px; background: var(--c); color: #fff; border-radius: var(--radius); padding: 30px 30px 34px; display: grid; grid-template-rows: auto auto 1fr auto; text-decoration: none; transition: transform 180ms ease; }
+@media (hover: hover) and (pointer: fine) { a.door:hover { transform: translateY(-3px); } }
+.door .ser { font-family: var(--hand); font-weight: 700; text-transform: uppercase; line-height: .95; font-size: 2.6rem; margin: 0; }
+.ser .topic, .hub h1 .topic { display: block; font-family: var(--serif); color: var(--gold); font-size: 1.15em; transition: opacity 220ms ease; }
+.ser .topic.swap, .hub h1 .topic.swap { opacity: 0; }
+.ser .for, .hub h1 .for { display: block; color: var(--gold); font-size: .72em; }
+.door p { color: #EEF3F7; margin: .6em 0 0; }
+.door .shelf2 { display: flex; gap: 12px; align-items: flex-end; margin: 22px 0 8px; min-height: 140px; }
+.door .shelf2 > * { width: 92px; flex: none; border-radius: 4px; box-shadow: 0 8px 18px rgba(0,0,0,.28); }
+.door .shelf2 .cv .soon { display: none; }
+.door .shelf2 .cv { --fold: 16px; background: color-mix(in srgb, var(--c) 80%, #fff); }
+.door .meta, .hub .meta { font: 800 .78rem/1.3 var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--gold); }
+.door .btn { background: var(--marfil); border-color: var(--marfil); color: var(--ink); margin-top: 14px; }
+.door.next { color: var(--ink); background: transparent; border: 3px dashed var(--line); grid-column: 1 / -1; grid-template-rows: auto; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 18px 26px; }
+.door.next::after { display: none; }
+.door.next img { width: 40px; mix-blend-mode: multiply; }
+.door.next h3 { margin: 0; font-size: 2rem; }
+.door.next p { color: var(--muted); margin: 0; }
+.door.next .btn { margin: 0; background: var(--mustard); border-color: var(--mustard); }
+@media (max-width: 820px) {
+  .brand-hero .wrap, .doors { grid-template-columns: 1fr; }
+  .brand-hero .wrap { padding: 40px 0 56px; }
+  .fan { height: 300px; }
+  .door.next { grid-template-columns: auto 1fr; } .door.next .btn { grid-column: 1 / -1; justify-self: start; }
+}
+/* Collection page band and generated book pages */
+.hub { background: var(--c); color: #fff; --fold: 96px; }
+.hub > .wrap { padding: 40px 0 64px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
+.hub .crumb, .hub .crumb a, .band.coll .crumb, .band.coll .crumb a { color: #DCE6F0; }
+.hub h1 { font-family: var(--hand); font-weight: 700; text-transform: uppercase; line-height: .92; font-size: clamp(2.6rem, 6vw, 4.4rem); margin: .1em 0 .3em; }
+.hub .lead { color: #fff; }
+.hub .btns { margin-top: 16px; }
+.hub .seal { width: 150px; transform: rotate(6deg); }
+.note-s { font-size: .9rem; color: #DCE6F0; margin: 10px 0 0; }
+.hub > .wrap.hero { grid-template-columns: 1.15fr .85fr; }
+.cover-soon .cv { width: min(300px, 100%); margin-inline: auto; transform: rotate(3deg); box-shadow: 0 18px 40px rgba(0,0,0,.28); --fold: 40px; }
+@media (max-width: 820px) { .hub > .wrap, .hub > .wrap.hero { grid-template-columns: 1fr; } .hub .seal { width: 110px; } .cover-soon .cv { width: 220px; } }
+/* Girls' book pages: the old coral hero, now in the collection colour */
+.band.coll { background: var(--c); color: #fff; --fold: 96px; }
+.band.coll .hero { padding-bottom: 60px; }
+.band.coll h1.title { color: #fff; }
+.band.coll h1.title .big { color: var(--gold); }
+.band.coll .lead { color: #fff; background: none; padding: 0; }
+/* The shelf of a collection */
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 30px 22px; margin-top: 24px; }
+.book > a { display: block; }
+.book > a > img, .book > img, .book > .cv, .book > a > .cv { border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+.book .st { display: inline-block; margin-top: 14px; font: 800 .72rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: .55em .9em; border-radius: 999px; background: var(--cream); color: var(--ink); }
+.book .st.out { background: var(--teja); color: #fff; }
+.book .st.soon { background: var(--gold); }
+.book h3 { font-size: 1.7rem; margin: .35em 0 0; }
+.book h3 a { color: var(--ink); text-decoration: none; }
+.book .small { margin: .3em 0 0; line-height: 1.4; }
+.book .links { font-size: .9rem; font-weight: 800; margin: .5em 0 0; }
+.book .links a { color: var(--teja); }
+/* Also in the collection */
+.also { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 22px; }
+.also-book { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; }
+.also-book > a > img, .also-book > a > .cv { border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+.also-book p { margin: 0; }
+.mt-s { margin-top: 22px; }
+a.more { font-weight: 800; color: var(--teja); }
+@media (max-width: 820px) { .also { grid-template-columns: 1fr; } .also-book { grid-template-columns: 110px 1fr; } }
+@media (prefers-reduced-motion: reduce) { .door, .ser .topic, .hub h1 .topic { transition: none; } }
+.hub .hero .lead { background: none; padding: 0; color: #fff; }
