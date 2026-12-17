@@ -38,7 +38,7 @@
   <div class="wrap">
     <div>
       <p class="crumb"><a href="/collections/">Collections</a> › Mind-Blowing Facts</p>
-      <h1>Mind-Blowing <span class="topic" data-topics="Sports|Space|Science|History">Sports</span> Facts <span class="for">for Boys</span></h1>
+      <h1>Mind-Blowing <span class="topic">Facts</span> <span class="for">for Boys</span></h1>
       <p class="lead">Wild, weird and true facts for curious boys aged 8–12. One topic per book, a real source behind every fact. The first book is almost ready.</p>
       <p class="meta">Book 1 coming soon · 5 books planned</p>
       <div class="btns"><a class="btn mustard" href="/sample/">Hear when it's out</a></div>
@@ -122,11 +122,6 @@ document.querySelectorAll('.peek img').forEach(function (img) {
   img.addEventListener('click', function () { var d = document.getElementById('zoom'); d.querySelector('img').src = img.dataset.full || img.src; d.querySelector('img').alt = img.alt; d.showModal(); });
 });
 document.getElementById('zoom').addEventListener('click', function () { this.close(); });
-// Series titles: the [Topic] word cycles through the collection's topics (Horse, Space...). Off with reduced motion.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.topic[data-topics]').forEach(function (el) {
-  var t = el.dataset.topics.split('|'), i = 0; if (t.length < 2) return;
-  setInterval(function () { el.classList.add('swap'); setTimeout(function () { i = (i + 1) % t.length; el.textContent = t[i]; el.classList.remove('swap'); }, 220); }, 2600);
-});
 </script>
 </body>
 </html>
