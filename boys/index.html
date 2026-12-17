@@ -311,12 +311,9 @@
         <li>10 pages to read on screen or print (US Letter or A4), free for home and class</li>
       </ul>
       <p class="small" style="color:var(--ink)">It's free for every reader, whether or not you leave a review. We only ask for a grown-up's email.</p>
-      <!-- BREVO: not connected yet (17 Dec 2026). While action="" the form only shows a friendly "almost ready" note and sends nothing.
-           Planned, like /space/: form "ODDLARK · Boys QR" -> list "ODDLARK · Lost Treasures (QR)", double opt-in with templates
-           "ODDLARK · DOI Lost Treasures" (_emails/13) and "ODDLARK · Final Lost Treasures" (_emails/14).
-           After submit Brevo redirects to /boys/check-your-email/, after confirming to /boys/confirmed/;
-           the delivery email links to /boys/secret-chapter-t4x9/. Paste the form's action URL here when it exists. -->
-      <form class="optin" id="gift-form" method="POST" action="" novalidate>
+      <!-- BREVO (connected 17 Dec 2026): form "ODDLARK · Boys QR" -> list #9 "ODDLARK · Lost Treasures (QR)", double opt-in with templates #15 "ODDLARK · DOI Lost Treasures" and #16 "ODDLARK · Final Lost Treasures".
+           After submit Brevo redirects to /boys/check-your-email/, after confirming to /boys/confirmed/; the delivery email links to /boys/secret-chapter-t4x9/. -->
+      <form class="optin" id="gift-form" method="POST" action="https://754aff81.sibforms.com/serve/MUIFAFNK97pYY0Bnvi_SvcdDnvKw4bi9zwvXlniS4bFtYHoaLEWCl_N1uEFZhGR9WIP36KxrMCc5sgB6dvgvi1rmR_xOcxWz255I3ZfJLcbYSQRNYY0NF4sp6p-yYjJbXhiESzj8va2ml6kneSx9JbDP6-pOHNWdl7xc9o45X4YA1hBFOCVp8OKsrtamGjQjsRWrVM0zzuagPZS7lA==" novalidate>
         <label class="field" for="gift-email">Grown-up's email</label>
         <input id="gift-email" name="EMAIL" type="email" autocomplete="email" placeholder="you@example.com" required>
         <label class="consent">
