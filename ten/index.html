@@ -76,9 +76,9 @@
         <li>14 pages to read on screen or print at home, free for home and class</li>
       </ul>
       <p class="small" style="color:var(--ink)">It's free for every reader, whether or not you leave a review. We only ask for a grown-up's email.</p>
-      <!-- BREVO: NOT CONNECTED YET (18 Dec 2026). While action="" nothing is sent. Plan: form "ODDLARK · Ten QR" -> list "ODDLARK · Ten Bonus Missions (QR)", double opt-in with _emails/15 and 16.
+      <!-- BREVO: connected 18 Dec 2026. Form "ODDLARK · Ten QR" -> list "ODDLARK · Ten Bonus Missions (QR)", double opt-in with _emails/15 and 16.
            After submit Brevo redirects to /ten/check-your-email/, after confirming to /ten/confirmed/; the delivery email links to /ten/secret-chapter-k2w6/. -->
-      <form class="optin" id="gift-form" method="POST" action="" novalidate>
+      <form class="optin" id="gift-form" method="POST" action="https://754aff81.sibforms.com/serve/MUIFAHxRqNsorEERVm8BB-pgMZGZj-mfmb6cNUB26WEzKidTBS-Gii6u0VtG28ke7_RO6OHm0Mt4E7FTB0zzzYyKTNS9bYjJXwPbgQUMFCif0PLQoyxIx24k9b-UEEbIix8UsWvaWr-3pvm-hy0pRS0Jfi0N5wH9pat5-vI2isyQIKYEXv3B5sPGBPsrsOqo5ko63TE0aUikFptrRA==" novalidate>
         <label class="field" for="gift-email">Grown-up's email</label>
         <input id="gift-email" name="EMAIL" type="email" autocomplete="email" placeholder="you@example.com" required>
         <label class="consent">
@@ -96,7 +96,7 @@
   </div>
 </section>
 <script>
-// Simple checks, then Brevo takes over. While action="" (preview), nothing is sent.
+// Simple checks, then Brevo takes over.
 (function () {
   var form = document.getElementById('gift-form'), note = document.getElementById('gift-note'), button = document.getElementById('gift-submit'), label = button.textContent;
   form.addEventListener('submit', function (e) {
