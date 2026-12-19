@@ -429,3 +429,34 @@ a.more { font-weight: 800; color: var(--teja); }
 @media (max-width: 820px) { .also { grid-template-columns: 1fr; } .also-book { grid-template-columns: 110px 1fr; } }
 @media (prefers-reduced-motion: reduce) { .fan > a > img, .fan > a > .cv { animation: none; } .fan > a, .fan > a > *, .door, .door.fold, .door.fold::after, .brand-hero.fold, .brand-hero.fold::after, .door .shelf2 .bk > *, .ser .topic, .hub h1 .topic { transition: none; } }
 .hub .hero .lead { background: none; padding: 0; color: #fff; }
+
+/* ---------- 19 Dec 2026 · Site review: menu on phones, two covers per row, tidy cards ---------- */
+details.menu { display: none; }
+.grid.two > .card.soft { align-self: start; }
+@media (max-width: 760px) {
+  header.site .wrap { gap: 10px; }
+  .brand.tab { margin-right: auto; }
+  details.menu { display: block; }
+  details.menu summary { width: 44px; height: 44px; border-radius: 22px; border: 2px solid var(--ink); display: grid; place-items: center; cursor: pointer; list-style: none; transition: transform 160ms ease-out; }
+  details.menu summary::-webkit-details-marker { display: none; }
+  details.menu summary:active { transform: scale(.95); }
+  details.menu summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  details.menu summary span { width: 18px; height: 12px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 2px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 2px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 2px no-repeat; }
+  details.menu[open] summary { background: var(--cream); }
+  details.menu nav { position: absolute; left: 0; right: 0; top: 100%; z-index: 1; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px rgba(0,0,0,.14); padding: 26px 20px 18px; display: grid; }
+  details.menu nav a { font: 800 1rem/1 var(--sans); color: var(--ink); text-decoration: none; padding: 16px 4px; border-top: 1px solid var(--line); }
+  details.menu nav a:first-child { border-top: 0; }
+  details.menu nav a[aria-current] { color: var(--teja); }
+  details.menu[open] nav { transition: opacity 180ms ease-out, transform 180ms cubic-bezier(.23, 1, .32, 1); }
+  @starting-style { details.menu[open] nav { opacity: 0; transform: translateY(-8px); } }
+  .door .shelf2 { min-height: 0; }
+}
+@media (max-width: 420px) { .brand.tab img { height: 48px; } }
+@media (max-width: 345px) { nav.main a.cta { display: none; } }
+@media (max-width: 560px) {
+  .books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .book h3 { font-size: 1.45rem; }
+  .book .st { font-size: .64rem; }
+}
+@media (prefers-reduced-motion: reduce) { details.menu nav, details.menu summary { transition: none !important; } }
+.band.cream img.blend { filter: brightness(1.06); }
