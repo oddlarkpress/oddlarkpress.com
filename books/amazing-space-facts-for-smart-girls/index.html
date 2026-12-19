@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caladea:wght@700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=17">
+<link rel="stylesheet" href="/assets/site.css?v=18">
 </head>
 <body>
 <header class="site">
@@ -53,7 +53,7 @@
       <div class="btns">
         <!-- AMAZON: paperback B0HW2SSV6F (hardcover still in review on 14 Dec 2026). -->
         <a class="btn teja" href="https://www.amazon.com/dp/B0HW2SSV6F" rel="noopener">Get it on Amazon</a>
-        <a class="btn white" href="#inside">Look inside</a>
+        <a class="btn white" href="#inside">Read the sample</a>
       </div>
     </div>
     <img class="cover" src="/assets/cover-space.jpg" alt="Cover of Amazing Space Facts for Smart Girls" width="900" height="1350">
@@ -93,8 +93,8 @@
 
 <section class="pad band cream" id="inside">
   <div class="wrap">
-    <h2 class="section">Look <span class="big">inside</span></h2>
-    <p class="lead">Tap any page to see it bigger.</p>
+    <h2 class="section">Read <span class="big">the sample</span></h2>
+    <p class="lead">Tap any page to see it bigger. On a phone, swipe sideways to read the whole spread.</p>
     <div class="peek pages" style="margin-top:24px">
       <figure><img src="/assets/peek/s3-title.jpg" alt="Title page" width="800" height="1200" loading="lazy"><figcaption>Title page</figcaption></figure>
       <figure><img src="/assets/peek/s3-contents.jpg" alt="Contents page" width="800" height="1200" loading="lazy"><figcaption>What's inside</figcaption></figure>
@@ -106,6 +106,39 @@
       <figure><img src="/assets/peek/s3-blackholes.jpg" alt="Spread: Black Holes" width="1400" height="1050" loading="lazy"><figcaption>Black Holes</figcaption></figure>
       <figure><img src="/assets/peek/s3-moon.jpg" alt="Spread: Moon Basics" width="1400" height="1050" loading="lazy"><figcaption>Moon Basics</figcaption></figure>
       <figure><img src="/assets/peek/s3-mars.jpg" alt="Spread: Mars, the Red Planet" width="1400" height="1050" loading="lazy"><figcaption>Mars, the Red Planet</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="sample">
+  <div class="wrap gift-row">
+    <img class="sample-shot" src="/assets/peek/s3-milky.jpg" alt="A spread from the sample of Amazing Space Facts for Smart Girls" width="1400" height="1050" loading="lazy">
+    <div>
+      <span class="chip">Free for grown-ups</span>
+      <h2 class="section">Take the sample <span class="big" style="color:#1A545C">home</span></h2>
+      <p>Three full spreads from <em>Amazing Space Facts for Smart Girls</em> as a PDF, to print or read on screen: Moon Basics, Mars and the Milky Way. Tell us where to send it.</p>
+    <form class="optin" id="gift-form" method="POST" action="https://754aff81.sibforms.com/serve/MUIFAKQE0fXpVqn39MdILFpxzEI8pyPyU4_qFXkZf57OZGmfhjUrbrvTSscxkPMQH71y9OzsAHzrYSPXayB9x0T_ibV2RmJQTBgBBql_5gVaPSuA_BN_VbfM95A1_7OIheAloL0IS7m25jzzNUNBh6LkpSWsNk3Zhyk_Hhs1Mo3LJzqslY84-j4VyG0OEkVuwPugzl85jW3BSv_JlQ==" novalidate style="color:var(--ink)">
+      <label class="field" for="gift-email">Grown-up's email</label>
+      <input id="gift-email" name="EMAIL" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label class="consent"><input type="checkbox" id="gift-consent" name="OPT_IN" value="1" required><span>I'm 18 or older (a parent, guardian or teacher) and I agree to receive emails from Oddlark Press about new books and free extras. I can unsubscribe anytime. Read our <a href="/privacy/">privacy policy</a>.</span></label>
+      <input type="text" name="email_address_check" value="" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en"><input type="hidden" name="html_type" value="simple">
+      <button class="btn coral" type="submit" id="gift-submit">Send me the free sample</button>
+      <span class="note" id="gift-note" role="alert"></span>
+      <p class="small">We'll first send a quick email to confirm it's really you.</p>
+    </form>
+<script>
+(function () {
+  var form = document.getElementById('gift-form'), note = document.getElementById('gift-note'), button = document.getElementById('gift-submit'), label = button.textContent;
+  form.addEventListener('submit', function (e) {
+    var email = document.getElementById('gift-email'), consent = document.getElementById('gift-consent');
+    if (!email.value || !email.checkValidity()) { e.preventDefault(); note.textContent = 'Please enter a valid email address.'; email.focus(); return; }
+    if (!consent.checked) { e.preventDefault(); note.textContent = 'Please tick the box so we can email you.'; consent.focus(); return; }
+    note.textContent = ''; button.disabled = true; button.textContent = 'Sending…';
+  });
+  window.addEventListener('pageshow', function () { button.disabled = false; button.textContent = label; });
+})();
+</script>
     </div>
   </div>
 </section>
