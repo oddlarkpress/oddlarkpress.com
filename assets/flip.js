@@ -17,17 +17,17 @@
     var prog = gl.createProgram();
     shader(gl.VERTEX_SHADER, '#version 300 es\nlayout(location=0) in vec3 p; layout(location=1) in vec2 t; layout(location=2) in vec3 n; layout(location=3) in float d; uniform vec4 b; uniform vec2 v; out vec2 uv; out vec3 nn;' +
       'void main(){ float w = 1. - p.z / ' + CAM + '.; vec2 q = (b.xy + p.xy * b.z / w) / v * 2. - 1.; gl_Position = vec4(q.x * w, -q.y * w, (-(p.z * .6) - d) * w, w); uv = t; nn = n; }');
-    shader(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float; in vec2 uv; in vec3 nn; uniform sampler2D f; uniform sampler2D k; uniform float blank; uniform float gut; uniform float sh; out vec4 o;' +
+    shader(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float; in vec2 uv; in vec3 nn; uniform sampler2D f; uniform sampler2D k; uniform float blank; uniform float gut; uniform float sh; uniform float lit; out vec4 o;' +
       'void main(){ vec3 n = normalize(nn), L = normalize(vec3(-.36, -.3, 1.)); bool front = gl_FrontFacing; if (!front) n = -n;' +
       'vec3 c = front ? texture(f, uv).rgb : blank > .5 ? vec3(.957, .929, .875) : texture(k, vec2(1. - uv.x, uv.y)).rgb;' +
       'float s = clamp(1. + .42 * (dot(n, L) - L.z), .6, 1.05); float g = gut * (uv.x < .056 ? mix(.34, .1, uv.x / .056) : mix(.1, 0., min(1., (uv.x - .056) / .104))); vec3 ink = vec3(.11, .07, .04);' +
-      'c = mix(c * s, ink, g); o = vec4(mix(c, ink, mix(sh, sh * .25, uv.x)), 1.); }');
+      'c = mix(c * s, ink, g); if (front && lit >= 0.) { float q = uv.x * .9 + uv.y * .5 - mix(-.3, 1.7, lit); c += (1. - .45 * c) * vec3(1., .97, .91) * .4 * exp(-q * q * 110.); } o = vec4(mix(c, ink, mix(sh, sh * .25, uv.x)), 1.); }');
     gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
     for (j = 0; j < NV; j++) for (i = 0; i < NU; i++) { var a = j * (NU + 1) + i, b = a + NU + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
     gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
     [[0, 3, 0], [1, 2, 12], [2, 3, 20], [3, 1, 32]].forEach(function (x) { gl.enableVertexAttribArray(x[0]); gl.vertexAttribPointer(x[0], x[1], gl.FLOAT, false, 36, x[2]); });
-    var U = {}; ['b', 'v', 'f', 'k', 'blank', 'gut', 'sh'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    var U = {}; ['b', 'v', 'f', 'k', 'blank', 'gut', 'sh', 'lit'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     gl.uniform1i(U.f, 0); gl.uniform1i(U.k, 1); gl.enable(gl.DEPTH_TEST); gl.frontFace(gl.CCW);
     var aniso = gl.getExtension('EXT_texture_filter_anisotropic');
     function texture(img) {
@@ -41,7 +41,8 @@
       ok: function () { return !gl.isContextLost(); },
       add: function (l) { l.tf = texture(l.f); l.tb = l.b ? texture(l.b) : null; },
       begin: function (w, h, dpr) { var W = Math.round(w * dpr), H = Math.round(h * dpr); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } gl.viewport(0, 0, W, H); gl.uniform2f(U.v, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); },
-      sheet: function (l, e, size, sx, cy, order, gut, shade) { // e = how far the turn has gone, 0 to 1
+      sheet: function (l, e, size, sx, cy, order, gut, shade, lit) { // lit = where the stripe of light is on the matte cover, -1 for none
+        // e = how far the turn has gone, 0 to 1
         var r = (l.stiff ? 6 : 3) / 300, th = PI * e, arc = Math.sin(th), i, j, o;
         var lead = l.stiff ? .07 : l.lead, bend = l.stiff ? .2 : l.bend, pick = l.stiff ? 0 : 1.15 * Math.sin(PI * Math.min(1, e / .62)) * (1 - e); // the fingers let go past the middle
         for (j = 0; j <= NV; j++) {
@@ -60,7 +61,7 @@
           data[k] = X[o]; data[k + 1] = Y[o]; data[k + 2] = Z[o]; data[k + 5] = uy * vz - uz * vy; data[k + 6] = uz * vx - ux * vz; data[k + 7] = ux * vy - uy * vx;
           data[k + 8] = X[i ? o : o + 1] < 0 ? order : -order; // where sheets touch: on the left the last one is on top, on the right the first one
         }
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, data); gl.uniform4f(U.b, sx, cy, size, 0); gl.uniform1f(U.gut, gut); gl.uniform1f(U.sh, shade); gl.uniform1f(U.blank, l.tb ? 0 : 1);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, data); gl.uniform4f(U.b, sx, cy, size, 0); gl.uniform1f(U.gut, gut); gl.uniform1f(U.sh, shade); gl.uniform1f(U.lit, lit); gl.uniform1f(U.blank, l.tb ? 0 : 1);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, l.tf); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, l.tb || l.tf);
         gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
       }
@@ -172,7 +173,7 @@
         for (i = 0; i < n; i++) if (th[i] > 0 && th[i] < PI) {
           if (!air++) gl3.begin(m.cw, m.ch, dpr);
           var j, above = 0; for (j = 0; j < n; j++) if (j !== i) above += veil[j] * (j < i ? right[j] * right[i] : (1 - right[j]) * (1 - right[i]));
-          gl3.sheet(leaves[i], th[i] / PI, size, sx, cy, i * .003, i ? p : 1 - right[0], Math.min(.4, above));
+          gl3.sheet(leaves[i], th[i] / PI, size, sx, cy, i * .003, i ? p : 1 - right[0], Math.min(.4, above), i ? -1 : Math.min(1, T / 600));
         }
         if (air) { g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(gl3.canvas, 0, 0); }
         return;
