@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caladea:wght@700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=15">
+<link rel="stylesheet" href="/assets/site.css?v=16">
 </head>
 <body>
 <header class="site">
@@ -44,7 +44,7 @@
       <!-- Only the end of the headline changes. First message = the motto; the others are in data-say ("first line / second line | …") -->
       <h1 class="say" data-say="read past / bedtime | want / proof | laugh / out loud | try / things">Books for kids <span class="big"><span class="who">who</span> <span class="slot"><span class="on">wonder</span></span> <span class="slot two"><span class="on">why</span></span></span></h1>
       <p class="lead">True facts that sound made up, missions to try and big paintings to get lost in. Pick the collection your reader will love.</p>
-      <div class="btns"><a class="btn teja" href="#collections">Find your collection</a><span class="keep"><a class="btn outline" href="/sample/">Free sample</a><button class="say-pause" type="button" aria-label="Pause the changing headline" hidden></button></span></div>
+      <div class="btns"><a class="btn teja" href="#collections">Find your collection</a><span class="keep"><a class="btn outline" href="/sample/">Free sample</a><button class="say-pause" type="button" aria-label="Pause the moving headline and covers" hidden></button></span></div>
     </div>
 <div class="fan">
   <a href="/books/amazing-facts-for-smart-girls/"><img src="/assets/cover-front.jpg" alt="Cover of Amazing Facts for Smart Girls" width="900" height="1350"></a>
@@ -164,8 +164,8 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; plan(); }).observe(h);
   b.hidden = false;
   b.addEventListener('click', function () {
-    paused = !paused; b.classList.toggle('paused', paused);
-    b.setAttribute('aria-label', paused ? 'Play the changing headline' : 'Pause the changing headline'); plan();
+    paused = !paused; b.classList.toggle("paused", paused); h.closest("section").classList.toggle("still", paused);
+    b.setAttribute('aria-label', paused ? 'Play the moving headline and covers' : 'Pause the moving headline and covers'); plan();
   });
   plan();
 })();
