@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caladea:wght@700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 </head>
 <body>
 <header class="site">
@@ -53,7 +53,7 @@
       <div class="btns"><a class="btn mustard" href="#inside">Read the sample</a><a class="btn white" href="#sample">Get it as a PDF</a></div>
       <p class="note-s">Three real spreads to print, and you hear first when the book comes out.</p>
     </div>
-    <div class="cover-soon"><img src="/assets/covers/boys-1.jpg" alt="Cover of Mind-Blowing Facts for Boys" width="900" height="1350"></div>
+    <div class="cover-soon"><div class="flip" data-pages="/assets/flip/boys-pages.jpg" data-cols="6" data-count="17" data-land="/assets/flip/boys-spread.jpg" data-land-alt="Spread: Top Secret Spy File, six true spy stories"><img src="/assets/covers/boys-1.jpg" alt="Cover of Mind-Blowing Facts for Boys" width="900" height="1350"></div><p class="flip-note">Tap to flip through</p></div>
   </div>
 </section>
 <section class="pad" style="padding-top:34px">
@@ -188,5 +188,6 @@ document.querySelectorAll('.peek img').forEach(function (img) {
 });
 document.getElementById('zoom').addEventListener('click', function () { this.close(); });
 </script>
+<script src="/assets/flip.js?v=2" defer></script>
 </body>
 </html>

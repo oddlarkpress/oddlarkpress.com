@@ -475,3 +475,22 @@ details.menu { display: none; }
   dialog.zoom img { max-width: none; height: 84vh; max-height: none; border-radius: 0; }
   .sample-item { grid-template-columns: 96px 1fr; gap: 16px; padding: 16px; }
 }
+
+/* Book you can flip through (assets/flip.js): the canvas takes the place of the cover while it is open */
+.cover-soon .flip, .hero .flip { position: relative; width: min(300px, 100%); margin-inline: auto; z-index: 2; }
+.flip > img { display: block; width: 100%; border-radius: 6px; transform: rotate(3deg); box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.flip > canvas { position: absolute; visibility: hidden; pointer-events: none; max-width: none; }
+.flip.on > canvas { visibility: visible; }
+.flip.on > img { visibility: hidden; }
+.flip-hit { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
+.flip.landed .flip-hit { cursor: zoom-in; }
+.flip-hit:focus-visible { outline: 3px solid var(--gold); outline-offset: 10px; }
+.flip-note { display: none; }
+@media (hover: none) { .cover-soon .flip-note, .hero .flip-note { display: block; text-align: center; margin: 26px 0 0; font: 700 1.5rem/1 var(--hand); } }
+@media (max-width: 820px) { .cover-soon .flip { width: 220px; } }
+.hub.fold { overflow: clip; } /* clip, not hidden: the open book must never scroll the band */
+/* the hand-written book pages keep their larger cover */
+.hero div:not(.cover-soon) > .flip { width: min(360px, 100%); }
+.hero .flip > .cover { width: 100%; }
+@media (max-width: 820px) { .hero div:not(.cover-soon) > .flip { width: 240px; } }
+.band.coll.fold:has(.flip) { overflow: clip; }

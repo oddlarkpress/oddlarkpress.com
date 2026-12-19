@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caladea:wght@700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 </head>
 <body>
 <header class="site">
@@ -56,7 +56,7 @@
         <a class="btn white" href="#inside">Read the sample</a>
       </div>
     </div>
-    <img class="cover" src="/assets/cover-horses.jpg" alt="Cover of Amazing Horse Facts for Smart Girls" width="900" height="1350">
+    <div><div class="flip" data-pages="/assets/flip/horses-pages.jpg" data-cols="6" data-count="17" data-land="/assets/flip/horses-spread.jpg" data-land-alt="Spread: Hall of Fame, six cards about remarkable horses"><img class="cover" src="/assets/cover-horses.jpg" alt="Cover of Amazing Horse Facts for Smart Girls" width="900" height="1350"></div><p class="flip-note">Tap to flip through</p></div>
   </div>
 </section>
 
@@ -195,5 +195,6 @@ document.querySelectorAll('.peek img').forEach(function (img) {
 });
 document.getElementById('zoom').addEventListener('click', function () { this.close(); });
 </script>
+<script src="/assets/flip.js?v=2" defer></script>
 </body>
 </html>
