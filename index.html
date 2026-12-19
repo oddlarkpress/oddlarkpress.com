@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caladea:wght@700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=14">
+<link rel="stylesheet" href="/assets/site.css?v=15">
 </head>
 <body>
 <header class="site">
@@ -41,9 +41,10 @@
   <div class="wrap">
     <div>
       <p class="kicker"><img src="/assets/brand/feather-teja.svg" alt="" width="22" height="23">Oddlark Press · illustrated books for curious kids</p>
-      <h1>Books for kids <span class="big">who wonder why</span></h1>
+      <!-- Only the end of the headline changes. First message = the motto; the others are in data-say ("first line / second line | …") -->
+      <h1 class="say" data-say="read past / bedtime | want / proof | laugh / out loud | try / things">Books for kids <span class="big"><span class="who">who</span> <span class="slot"><span class="on">wonder</span></span> <span class="slot two"><span class="on">why</span></span></span></h1>
       <p class="lead">True facts that sound made up, missions to try and big paintings to get lost in. Pick the collection your reader will love.</p>
-      <div class="btns"><a class="btn teja" href="#collections">Find your collection</a><a class="btn outline" href="/sample/">Free sample</a></div>
+      <div class="btns"><a class="btn teja" href="#collections">Find your collection</a><span class="keep"><a class="btn outline" href="/sample/">Free sample</a><button class="say-pause" type="button" aria-label="Pause the changing headline" hidden></button></span></div>
     </div>
 <div class="fan">
   <a href="/books/amazing-facts-for-smart-girls/"><img src="/assets/cover-front.jpg" alt="Cover of Amazing Facts for Smart Girls" width="900" height="1350"></a>
@@ -134,6 +135,41 @@
     <img src="/assets/art/bienvenida_rincon.webp" alt="A cozy reading corner" width="652" height="662" loading="lazy" style="max-width:min(380px,100%);margin-inline:auto">
   </div>
 </section>
+<script>
+/* Home headline: the end of the sentence rolls upwards, one message at a time. Stops with the pause button, with the pointer on it, off screen, in a hidden tab, and never starts with reduced motion. */
+(function () {
+  var h = document.querySelector('h1.say'), b = document.querySelector('.say-pause');
+  if (!h || !b || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var slots = h.querySelectorAll('.slot'), n = 1, i = 0, t, paused = false, over = false, seen = true;
+  h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+  h.dataset.say.split('|').forEach(function (m) {
+    m.split('/').forEach(function (w, k) {
+      var s = document.createElement('span'); s.textContent = w.trim(); slots[k].appendChild(s);
+    });
+    n++;
+  });
+  function next() {
+    var from = i; i = (i + 1) % n;
+    slots.forEach(function (s) {
+      var a = s.children[from], z = s.children[i];
+      [].forEach.call(s.children, function (c) { if (c !== a) c.className = ''; });
+      z.offsetWidth; a.className = 'out'; z.className = 'on';
+    });
+    plan();
+  }
+  function plan() { clearTimeout(t); if (!paused && !over && seen && !document.hidden) t = setTimeout(next, i ? 3400 : 5000); }
+  h.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = true; plan(); } });
+  h.addEventListener('pointerleave', function () { over = false; plan(); });
+  document.addEventListener('visibilitychange', plan);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; plan(); }).observe(h);
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    paused = !paused; b.classList.toggle('paused', paused);
+    b.setAttribute('aria-label', paused ? 'Play the changing headline' : 'Pause the changing headline'); plan();
+  });
+  plan();
+})();
+</script>
 </main>
 <footer class="site">
   <div class="wrap">

@@ -276,6 +276,23 @@ nav.main a.cta { background: var(--teja); }
 .brand-hero h1 { font-family: var(--hand); font-weight: 700; font-size: clamp(2.8rem, 6.4vw, 4.8rem); text-transform: uppercase; line-height: .95; color: var(--ink); margin: 0 0 .3em; }
 .brand-hero h1 .big { display: block; color: var(--teja); font-size: 1.22em; }
 .brand-hero .btns { margin-top: 22px; }
+/* The changing end of the headline: each line is a window, the words roll upwards through it. All the words share one cell, so nothing below ever moves. */
+.say .who { display: block; }
+.say .slot { display: grid; overflow: hidden; width: fit-content; padding: 0 .06em; margin: 0 -.06em; }
+.say .slot > span { grid-area: 1 / 1; white-space: nowrap; transform: translateY(70%); opacity: 0; visibility: hidden; }
+/* The old line leaves fast and fades; the new one starts to rise when the window is almost clear, so their letters never pile up */
+.say .slot > .on { transform: none; opacity: 1; visibility: visible; transition: transform 700ms cubic-bezier(.22, 1, .36, 1) var(--in, 190ms), opacity 320ms ease var(--in, 190ms); }
+.say .slot > .out { transform: translateY(-55%); transition: transform 260ms cubic-bezier(.4, 0, .6, 1) var(--go, 0ms), opacity 220ms ease var(--go, 0ms), visibility 0s 340ms; }
+.say .slot.two { --go: 70ms; --in: 270ms; }
+@media (min-width: 560px) and (max-width: 820px) { .say .who { display: inline; } .say .slot:not(.two) { display: inline-grid; vertical-align: baseline; } }
+.brand-hero .keep { display: inline-flex; align-items: center; gap: 6px; }
+.say-pause { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); opacity: .5; cursor: pointer; display: inline-grid; place-items: center; transition: opacity 160ms ease, transform 160ms ease-out; }
+.say-pause[hidden] { display: none; }
+.say-pause::before { content: ""; width: 11px; height: 13px; background: linear-gradient(90deg, currentColor 4px, transparent 4px 7px, currentColor 7px); }
+.say-pause.paused::before { background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.say-pause:focus-visible { opacity: 1; outline: 3px solid var(--teja); }
+.say-pause:active { transform: scale(.95); }
+@media (hover: hover) and (pointer: fine) { .say-pause:hover { opacity: 1; } }
 .kicker { font: 800 .78rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--teja); margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
 .kicker img { width: 22px; flex: none; }
 .fan { position: relative; height: 420px; }
