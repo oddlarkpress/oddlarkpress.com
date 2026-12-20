@@ -46,7 +46,7 @@
 <main>
 <!-- QR 2, printed on page 134 of Ten and Totally Awesome: oddlarkpress.com/ten/review. A short thank-you, then the Amazon review form.
      Amazon rules: ask for HONEST reviews only, never only positive ones, and never offer anything in return.
-     No ASIN yet (19 Dec 2026): until launch day the button searches Amazon for the title. Put the paperback ASIN in var ASIN on launch day. -->
+     Paperback ASIN B0HX1LSG2V, set 20 Dec 2026. -->
 <section class="band coral"><div class="narrow" style="padding:44px 0 6px">
   <span class="chip" style="background:#A53510;color:#fff">For grown-ups</span>
   <h1 class="title">Thank you <span class="big">for reading!</span></h1>
@@ -78,7 +78,7 @@
 </div>
 <script>
 (function () {
-  var ASIN = ''; // paperback of Ten and Totally Awesome: put it here on launch day (until then the buttons search Amazon for the title)
+  var ASIN = 'B0HX1LSG2V'; // paperback of Ten and Totally Awesome, live 20 Dec 2026
   if (!ASIN) return;
   var make = function (host) { return 'https://' + host + '/review/create-review?asin=' + ASIN; };
   var us = document.getElementById('review-us'); us.href = make('www.amazon.com'); us.textContent = 'Review on Amazon.com';
