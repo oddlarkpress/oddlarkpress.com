@@ -494,3 +494,7 @@ details.menu { display: none; }
 .hero .flip > .cover { width: 100%; }
 @media (max-width: 820px) { .hero div:not(.cover-soon) > .flip { width: 240px; } }
 .band.coll.fold:has(.flip) { overflow: clip; }
+/* While a book is open (flip.js adds .on), the band's folded corner tucks away so the pages never lie over it; it comes back when the book closes */
+.hub.fold:has(.flip), .band.coll.fold:has(.flip) { transition: --kx 240ms cubic-bezier(.23, 1, .32, 1), --ky 240ms cubic-bezier(.23, 1, .32, 1); }
+.hub.fold:has(.flip)::after, .band.coll.fold:has(.flip)::after { transform: scale(var(--kx), var(--ky)); transform-origin: 100% 100%; }
+.hub.fold:has(.flip.on), .band.coll.fold:has(.flip.on) { --kx: 0; --ky: 0; }
