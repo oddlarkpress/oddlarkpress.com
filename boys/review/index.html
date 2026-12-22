@@ -46,7 +46,7 @@
 <main>
 <!-- QR 2, printed on page 150 of Mind-Blowing Facts for Boys: oddlarkpress.com/boys/review. A short thank-you, then the Amazon review form.
      Amazon rules: ask for HONEST reviews only, never only positive ones, and never offer anything in return.
-     No ASIN yet (17 Dec 2026): until launch day the button searches Amazon for the title. Put the paperback ASIN in var ASIN on launch day. -->
+     Paperback live since 20 Dec 2026: the ASIN comes from the catalog (book-1.txt, ASIN_PB). -->
 <section class="band coral"><div class="narrow" style="padding:44px 0 6px">
   <span class="chip" style="background:#1F3E8C;color:#fff">For grown-ups</span>
   <h1 class="title">Thank you <span class="big">for reading!</span></h1>
@@ -78,7 +78,7 @@
 </div>
 <script>
 (function () {
-  var ASIN = ''; // paperback of Mind-Blowing Facts for Boys: put it here on launch day (until then the buttons search Amazon for the title)
+  var ASIN = 'B0HX8WXZ3S'; // paperback of Mind-Blowing Facts for Boys, live 20 Dec 2026
   if (!ASIN) return;
   var make = function (host) { return 'https://' + host + '/review/create-review?asin=' + ASIN; };
   var us = document.getElementById('review-us'); us.href = make('www.amazon.com'); us.textContent = 'Review on Amazon.com';
