@@ -10,7 +10,7 @@
 
   // Paper: a soft sheet held by the spine and picked up by its bottom outer corner, so the bottom leads, the top trails
   // and the fold runs at a slant. Drawn with WebGL; without it the page falls back to plain strips (leaf, below).
-  function paper() {
+  function paper(RT) { // RT = page height / width
     var c = document.createElement('canvas'), gl = c.getContext('webgl2', { alpha: true, antialias: true }); if (!gl) return null;
     var NU = 36, NV = 16, ROUND = 6, V = (NU + 1) * (NV + 1), data = new Float32Array(V * 9), idx = [], i, j;
     function shader(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); }
@@ -51,8 +51,8 @@
             var s = i <= NU - ROUND ? i / (NU - ROUND) * (1 - r) : 1 - r + (i - NU + ROUND) / ROUND * r, sm = (s + s0) / 2, ds = s - s0;
             var fold = Math.max(0, sm + .85 * v - 1.1) / .75, a = t + B * (.45 - sm) + pick * fold * fold * 1.5; a = a < 0 ? 0 : a > PI ? PI : a; // slanted fold towards the corner
             x += Math.cos(a) * ds; z += Math.sin(a) * ds; up += pick * fold * .16 * ds; s0 = s;
-            var out = s - (1 - r), hh = 1.5 - (out > 0 ? 2 * (r - Math.sqrt(Math.max(0, r * r - out * out))) : 0), y = (v - .5) * hh;
-            o = j * (NU + 1) + i; X[o] = x; Y[o] = y - up; Z[o] = z; data[o * 9 + 3] = s; data[o * 9 + 4] = y / 1.5 + .5;
+            var out = s - (1 - r), hh = RT - (out > 0 ? 2 * (r - Math.sqrt(Math.max(0, r * r - out * out))) : 0), y = (v - .5) * hh;
+            o = j * (NU + 1) + i; X[o] = x; Y[o] = y - up; Z[o] = z; data[o * 9 + 3] = s; data[o * 9 + 4] = y / RT + .5;
           }
         }
         for (j = 0; j <= NV; j++) for (i = 0; i <= NU; i++) {
@@ -82,18 +82,20 @@
     hit.type = 'button'; hit.className = 'flip-hit'; hit.setAttribute('aria-label', 'Flip through the book');
     cv.setAttribute('aria-hidden', 'true'); box.append(cv, hit);
 
+    var RT = 1.5; // page height / width, read from the cover (6 x 9 in = 1.5, 8.5 x 11 in = 1.294)
     var leaves, landR, ready, turns = [], total = 0, T = 0, want = 0, raf = 0, last = 0, speed = 0, m, dpr, gl3;
 
     function prepare() {
       return ready || (ready = Promise.all([load(box.dataset.pages), load(box.dataset.land), cover.decode()]).then(function (r) {
+        RT = cover.naturalHeight / cover.naturalWidth;
         var cols = +box.dataset.cols, n = +box.dataset.count, W = cover.offsetWidth * Math.min(2, devicePixelRatio || 1), p = [], i;
-        var cw = r[0].naturalWidth / cols, ch = cw * 1.5, hw = r[1].naturalWidth / 2, hh = r[1].naturalHeight;
-        for (i = 0; i < n; i++) /* trim the sprite's soft cell edges: they would show as a pale line at the spine */ p.push(cut(r[0], (i % cols) * cw + 3, Math.floor(i / cols) * ch + 4.5, cw - 6, ch - 9, W));
+        var cw = r[0].naturalWidth / cols, ch = cw * RT, hw = r[1].naturalWidth / 2, hh = r[1].naturalHeight;
+        for (i = 0; i < n; i++) /* trim the sprite's soft cell edges: they would show as a pale line at the spine */ p.push(cut(r[0], (i % cols) * cw + 3, Math.floor(i / cols) * ch + 3 * RT, cw - 6, ch - 6 * RT, W));
         leaves = [{ f: cut(cover, 0, 0, cover.naturalWidth, cover.naturalHeight, W), b: null, stiff: 1 }]; // b null = blank inside of the cover
         for (i = 0; i < n; i += 2) leaves.push({ f: p[i], b: p[i + 1] });
         leaves[leaves.length - 1].b = cut(r[1], 0, 0, hw, hh, W); landR = cut(r[1], hw, 0, hw, hh, W);
         // The riffle has a rhythm: the first pages take their time, the middle ones race, the last ones slow down and one floats into place.
-        var L = leaves.length - 1, start = 560; gl3 = paper();
+        var L = leaves.length - 1, start = 560; gl3 = paper(RT);
         leaves.forEach(function (l, k) {
           if (gl3) gl3.add(l);
           if (!k) { turns.push([0, 1000, 1]); return; }
@@ -112,7 +114,7 @@
       L -= x0; R -= x0;
       var w = Math.min(W, (R - L) / 2), s = Math.min(Math.max(W / 2, L + w), R - w);
       dpr = Math.min(2, devicePixelRatio || 1);
-      m = { W: W, H: W * 1.5, w: w, s: s, x: Math.min(0, s - w) - 44, y: -86 };
+      m = { W: W, H: W * RT, w: w, s: s, x: Math.min(0, s - w) - 44, y: -86 };
       m.cw = Math.max(W, s + w) + 50 - m.x; m.ch = m.H + 172;
       cv.width = Math.round(m.cw * dpr); cv.height = Math.round(m.ch * dpr);
       cv.style.cssText = 'left:' + m.x + 'px;top:' + m.y + 'px;width:' + m.cw + 'px;height:' + m.ch + 'px;transform-origin:' + (W / 2 - m.x) + 'px ' + (m.H / 2 - m.y) + 'px';
@@ -121,7 +123,7 @@
     // A page is a strip of paper bent around the spine: walk along it, then draw it slice by slice in perspective.
     function leaf(l, th, size, sx, cy, side) {
       var r = (l.stiff ? 6 : 3) / 300, bend = th > 0 && th < PI ? sway(th, l.stiff ? .22 : 1.15) : 0, x = 0, z = 0, i, n = SLICES + 6;
-      var D = CAM, h = size * 1.5;
+      var D = CAM, h = size * RT;
       for (i = 0; i < n; i++) {
         var s0 = i < SLICES ? i / SLICES * (1 - r) : 1 - r + (i - SLICES) / 6 * r, s1 = i + 1 <= SLICES ? (i + 1) / SLICES * (1 - r) : 1 - r + (i + 1 - SLICES) / 6 * r;
         var sm = (s0 + s1) / 2, a = th + bend * (.45 - sm); a = a < 0 ? 0 : a > PI ? PI : a;
@@ -139,14 +141,14 @@
     }
     function gutter(sx, size, cy, dir, a) { // paper dips towards the spine
       var q = g.createLinearGradient(sx, 0, sx + dir * size * .16, 0); q.addColorStop(0, 'rgba(28,18,10,' + .34 * a + ')'); q.addColorStop(.35, 'rgba(28,18,10,' + .1 * a + ')'); q.addColorStop(1, 'rgba(28,18,10,0)');
-      g.fillStyle = q; g.fillRect(dir > 0 ? sx : sx - size * .16, cy - size * .75, size * .16, size * 1.5);
+      g.fillStyle = q; g.fillRect(dir > 0 ? sx : sx - size * .16, cy - size * RT / 2, size * .16, size * RT);
     }
     function cast(sx, size, cy, dir, a) { // shadow of the flying pages on the page below
       if (a < .01) return; var q = g.createLinearGradient(sx, 0, sx + dir * size, 0); q.addColorStop(0, 'rgba(28,18,10,' + a + ')'); q.addColorStop(1, 'rgba(28,18,10,' + a * .25 + ')');
-      g.fillStyle = q; g.fillRect(dir > 0 ? sx : sx - size, cy - size * .75, size, size * 1.5);
+      g.fillStyle = q; g.fillRect(dir > 0 ? sx : sx - size, cy - size * RT / 2, size, size * RT);
     }
     function edges(sx, size, cy, dir, n) { // the block of pages still to read, or already read
-      var i, y = cy - size * .75 + 2, h = size * 1.5 - 4;
+      var i, y = cy - size * RT / 2 + 2, h = size * RT - 4;
       for (i = Math.ceil(n); i > 0; i--) { g.fillStyle = i % 2 ? '#E9DFCC' : '#BFB29A'; g.fillRect(dir > 0 ? sx + size - 2 : sx - size - i, y + i * .4, 2 + i, h - i * .8); if (dir < 0) g.fillRect(sx - size - i, y + i * .4, i + 2, h - i * .8); }
     }
 
@@ -157,7 +159,7 @@
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, m.cw, m.ch); g.imageSmoothingQuality = 'high';
       var reach = Math.max(0, -Math.cos(th[0])) * size;
       g.save(); g.shadowColor = 'rgba(0,0,0,' + (.28 + .1 * p) + ')'; g.shadowBlur = 40 * dpr; g.shadowOffsetY = 18 * dpr; g.fillStyle = '#2b211b';
-      g.fillRect(sx - reach + 3, cy - size * .75 + 4, size + reach - 6, size * 1.5 - 8); g.restore();
+      g.fillRect(sx - reach + 3, cy - size * RT / 2 + 4, size + reach - 6, size * RT - 8); g.restore();
       edges(sx, size, cy, 1, 5 * p * (1 - .4 * (done + 1) / n));
       if (done > 0) edges(sx, size, cy, -1, 4 * (done + 1) / n);
       // pages lying flat
