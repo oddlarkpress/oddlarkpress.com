@@ -331,6 +331,8 @@ nav.main a.cta { background: var(--teja); }
 .cv .soon { margin: auto; display: grid; justify-items: center; gap: 6px; color: var(--marfil); font: 800 .72rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; text-align: center; padding: 0 10px 16%; }
 .cv .soon img { width: 30px; }
 .cv .soon:empty { display: none; }
+/* Books in 8.5 x 11 in (FORMAT: letter in collection.txt) */
+.cv.letter { aspect-ratio: 17 / 22; }
 /* Collection doors */
 .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; }
 .door { --fold: 72px; min-width: 0; grid-template-columns: minmax(0, 1fr); background: var(--c); color: #fff; border-radius: var(--radius); padding: 30px 30px 34px; display: grid; grid-template-rows: auto auto 1fr auto; text-decoration: none; transition: transform 180ms ease; }
@@ -358,6 +360,7 @@ nav.main a.cta { background: var(--teja); }
 .door p { color: #EEF3F7; margin: .6em 0 0; }
 .door .shelf2 { display: flex; gap: 12px; align-items: flex-end; margin: 22px 0 8px; min-height: 140px; }
 .door .shelf2 > .bk { width: 92px; flex: 0 1 92px; min-width: 0; display: block; position: relative; border-radius: 4px; }
+.door .shelf2 > .bk.letter { width: 107px; flex-basis: 107px; }
 .door .shelf2 .bk > * { border-radius: 4px; box-shadow: 0 8px 18px rgba(0,0,0,.28); transition: transform 240ms cubic-bezier(.2, .8, .25, 1), box-shadow 240ms ease; }
 /* The button covers the whole card; a cover sits above it and opens its own book: it rises with a warm light behind. Covers without a page stay still */
 .door .go { position: static; }
