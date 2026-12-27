@@ -46,7 +46,7 @@
 <main>
 <!-- Code 3, page 79 of Horse Word Puzzles for Kids: oddlarkpress.com/horse-puzzles/review (never change this address). A short thank-you, then the Amazon review form.
      Amazon rules: ask for HONEST reviews only, never only positive ones, and never offer anything in return.
-     No ASIN yet: until launch day the button searches Amazon for the title. Put the paperback ASIN in var ASIN on launch day. -->
+     Paperback live 27 Dec 2026: the ASIN comes from the catalog. -->
 <section class="band coll" style="--c:#4E2A55"><div class="narrow" style="padding:44px 0 34px">
   <span class="chip" style="background:#F4B951;color:#2B2B2B">For grown-ups</span>
   <h1 class="title">Thank you <span class="big">for puzzling!</span></h1>
@@ -78,7 +78,7 @@
 </div>
 <script>
 (function () {
-  var ASIN = ''; // paperback of the book: put it here on launch day (until then the buttons search Amazon for the title)
+  var ASIN = 'B0HXYXKX97'; // paperback of Horse Word Puzzles for Kids, live 27 Dec 2026
   if (!ASIN) return;
   var make = function (host) { return 'https://' + host + '/review/create-review?asin=' + ASIN; };
   var us = document.getElementById('review-us'); us.href = make('www.amazon.com'); us.textContent = 'Review on Amazon.com';
