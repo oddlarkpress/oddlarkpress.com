@@ -361,16 +361,19 @@ nav.main a.cta { background: var(--teja); }
 .door .shelf2 { display: flex; gap: 12px; align-items: flex-end; margin: 22px 0 8px; min-height: 140px; }
 .door .shelf2 > .bk { width: 92px; flex: 0 1 92px; min-width: 0; display: block; position: relative; border-radius: 4px; }
 .door .shelf2 > .bk.letter { width: 107px; flex-basis: 107px; }
-.door .shelf2 .bk > * { border-radius: 4px; box-shadow: 0 8px 18px rgba(0,0,0,.28); transition: transform 240ms cubic-bezier(.2, .8, .25, 1), box-shadow 240ms ease; }
+.door .shelf2 .bk > :not(.bk-soon) { border-radius: 4px; box-shadow: 0 8px 18px rgba(0,0,0,.28); transition: transform 240ms cubic-bezier(.2, .8, .25, 1), box-shadow 240ms ease; }
 /* The button covers the whole card; a cover sits above it and opens its own book: it rises with a warm light behind. Covers without a page stay still */
 .door .go { position: static; }
 .door .go::before { content: ""; position: absolute; inset: 0; z-index: 1; }
 .door .shelf2 a.bk { z-index: 2; }
 .door .shelf2 a.bk:focus-visible, .door .go:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-.door .shelf2 a.bk:focus-visible > * { transform: translateY(-7px) scale(1.07); box-shadow: 0 0 0 2px var(--marfil), 0 0 26px 5px rgba(243,183,74,.6); }
+.door .shelf2 a.bk:focus-visible > :not(.bk-soon) { transform: translateY(-7px) scale(1.07); box-shadow: 0 0 0 2px var(--marfil), 0 0 26px 5px rgba(243,183,74,.6); }
 @media (hover: hover) and (pointer: fine) {
-  .door .shelf2 a.bk:hover > * { transform: translateY(-7px) scale(1.07); box-shadow: 0 0 0 2px var(--marfil), 0 0 26px 5px rgba(243,183,74,.6); }
+  .door .shelf2 a.bk:hover > :not(.bk-soon) { transform: translateY(-7px) scale(1.07); box-shadow: 0 0 0 2px var(--marfil), 0 0 26px 5px rgba(243,183,74,.6); }
 }
+/* Books not on sale yet: small label under the cover; the row leaves room for it */
+.door .shelf2:has(.bk-soon) { margin-bottom: 32px; }
+.door .shelf2 .bk-soon { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 .75rem/1.2 var(--sans); color: #fff; }
 .door .shelf2 .cv .soon { display: none; }
 .door .shelf2 .cv { --fold: 16px; background: color-mix(in srgb, var(--c) 80%, #fff); }
 .door .meta, .hub .meta { font: 800 .78rem/1.3 var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--gold); }
