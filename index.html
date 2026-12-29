@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caladea:wght@700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=23">
+<link rel="stylesheet" href="/assets/site.css?v=24">
 </head>
 <body>
 <header class="site">
@@ -66,6 +66,18 @@
   </div>
 </section>
 
+<section class="film">
+  <div class="wrap head"><h2 class="section">Take one <span class="big" style="color:var(--teja)">anywhere</span></h2><div class="nav"><button type="button" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="reel" tabindex="0" role="region" aria-label="Photos of our books">
+    <a class="shot" href="/books/amazing-space-facts-for-smart-girls/"><img src="/assets/photos/space-1.jpg" alt="The book on a rooftop with a girl at a telescope: Head in the stars" width="1400" height="866" loading="lazy"><span>Amazing Space Facts for Smart Girls<em>See the book →</em></span></a>
+    <a class="shot" href="/books/mind-blowing-sports-facts-for-boys/"><img src="/assets/photos/sports-1.jpg" alt="A young goalie holds up the book in red gloves: Got a sports fan? Hand him this" width="1400" height="866" loading="lazy"><span>Mind-Blowing Sports Facts for Boys<em>See the book →</em></span></a>
+    <a class="shot" href="/books/ten-and-totally-awesome/"><img src="/assets/photos/ten-1.jpg" alt="The book in an attic, a boy by the window behind it: Ten is a big deal" width="1400" height="866" loading="lazy"><span>Ten and Totally Awesome<em>See the book →</em></span></a>
+    <a class="shot" href="/books/horse-word-puzzles-for-kids/"><img src="/assets/photos/puzzles-1.jpg" alt="A child holds the book beside a horse: Hold your horses!" width="1400" height="866" loading="lazy"><span>Horse Word Puzzles for Kids<em>See the book →</em></span></a>
+    <a class="shot" href="/books/amazing-horse-facts-for-smart-girls/"><img src="/assets/photos/horses-1.jpg" alt="The book on straw beside a riding hat and carrots: She'd rather be at the barn" width="1400" height="866" loading="lazy"><span>Amazing Horse Facts for Smart Girls<em>See the book →</em></span></a>
+    <a class="shot" href="/books/mind-blowing-facts-for-boys/"><img src="/assets/photos/boys-1.jpg" alt="A boy in a yellow hood reads by lantern light: &quot;Five more minutes, Mom!&quot;" width="1400" height="866" loading="lazy"><span>Mind-Blowing Facts for Boys<em>See the book →</em></span></a>
+    <a class="shot" href="/books/amazing-facts-for-smart-girls/"><img src="/assets/photos/facts-1.jpg" alt="A girl reads the book on the rug with a rabbit: She'll know more than you" width="1400" height="866" loading="lazy"><span>Amazing Facts for Smart Girls<em>See the book →</em></span></a>
+  </div>
+</section>
 <section class="pad" id="collections" style="padding-top:48px">
   <div class="wrap">
     <h2 class="section">Pick a <span class="big" style="color:var(--teja)">collection</span></h2>
@@ -232,6 +244,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelec
   setInterval(function () { el.classList.add('swap'); setTimeout(function () { i = (i + 1) % t.length; el.textContent = t[i]; el.classList.remove('swap'); }, 220); }, 2600);
 });
 </script>
+<script src="/assets/film.js?v=1" defer></script>
 <script src="/assets/stats.js?v=1" data-code="oddlark" defer></script>
 </body>
 </html>

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caladea:wght@700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=23">
+<link rel="stylesheet" href="/assets/site.css?v=24">
 </head>
 <body>
 <header class="site">
@@ -60,6 +60,15 @@
   </div>
 </section>
 
+<section class="film">
+  <div class="wrap head"><h2 class="section">Ready to <span class="big" style="color:#1A545C">ride</span></h2><div class="nav"><button type="button" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="reel" tabindex="0" role="region" aria-label="Photos of Amazing Horse Facts for Smart Girls">
+    <div class="shot"><img src="/assets/photos/horses-1.jpg" alt="The book on straw beside a riding hat and carrots: She'd rather be at the barn" width="1400" height="866" loading="lazy"></div>
+    <div class="shot"><img src="/assets/photos/horses-2.jpg" alt="Front and back covers on a red plaid blanket: Horse crazy? Same" width="1400" height="866" loading="lazy"></div>
+    <div class="shot"><img src="/assets/photos/horses-3.jpg" alt="A quiz page on a tack room table: Can a horse throw up?" width="1400" height="866" loading="lazy"></div>
+    <div class="shot"><img src="/assets/photos/horses-4.jpg" alt="The book open on the grass with a horse's nose close by: See like a horse" width="1400" height="866" loading="lazy"></div>
+  </div>
+</section>
 <section class="pad" style="padding-top:24px">
   <div class="wrap grid two">
     <div>
@@ -199,6 +208,7 @@ document.querySelectorAll('.peek img').forEach(function (img) {
 document.getElementById('zoom').addEventListener('click', function () { this.close(); });
 </script>
 <script src="/assets/flip.js?v=4" defer></script>
+<script src="/assets/film.js?v=1" defer></script>
 <script src="/assets/stats.js?v=1" data-code="oddlark" defer></script>
 </body>
 </html>

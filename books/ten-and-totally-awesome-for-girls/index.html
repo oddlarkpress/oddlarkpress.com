@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caladea:wght@700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=23">
+<link rel="stylesheet" href="/assets/site.css?v=24">
 </head>
 <body>
 <header class="site">
@@ -54,6 +54,15 @@
       <p class="note-s">Three real spreads to print, free.</p>
     </div>
     <div class="cover-soon"><div class="flip" data-pages="/assets/flip/ten-girl-pages.jpg" data-cols="6" data-count="17" data-land="/assets/peek/tg-star.jpg" data-land-alt="Spread: Catch a Falling Star, friends in sleeping bags under the night sky"><img src="/assets/covers/ten-girl.jpg" alt="Cover of Ten and Totally Awesome for Girls" width="900" height="1350"></div><p class="flip-note">Tap to flip through</p></div>
+  </div>
+</section>
+<section class="film">
+  <div class="wrap head"><h2 class="section">All <span class="big" style="color:#1F3B33">aboard</span></h2><div class="nav"><button type="button" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="reel" tabindex="0" role="region" aria-label="Photos of Ten and Totally Awesome for Girls">
+    <div class="shot"><img src="/assets/photos/tengirl-1.jpg" alt="The book on a pink tablecloth beside birthday cake: She only turns ten once" width="1400" height="866" loading="lazy"></div>
+    <div class="shot"><img src="/assets/photos/tengirl-2.jpg" alt="Front and back covers on pale wood: Promoted to Captain Ten" width="1400" height="866" loading="lazy"></div>
+    <div class="shot"><img src="/assets/photos/tengirl-3.jpg" alt="A girl reads the popcorn page on the subway: Shh, she's still reading" width="1400" height="866" loading="lazy"></div>
+    <div class="shot"><img src="/assets/photos/tengirl-4.jpg" alt="The Voyage Map pages open on a car trip: The quietest road trip ever" width="1400" height="866" loading="lazy"></div>
   </div>
 </section>
 <section class="pad" style="padding-top:34px">
@@ -183,6 +192,7 @@ document.querySelectorAll('.peek img').forEach(function (img) {
 document.getElementById('zoom').addEventListener('click', function () { this.close(); });
 </script>
 <script src="/assets/flip.js?v=4" defer></script>
+<script src="/assets/film.js?v=1" defer></script>
 <script src="/assets/stats.js?v=1" data-code="oddlark" defer></script>
 </body>
 </html>
