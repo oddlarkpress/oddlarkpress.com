@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Big Neigh · A word game with three true stories</title>
+<meta name="description" content="One horse neighed so hard, the words blew right off three true stories. A free word puzzle game for kids 8–12. No sign-up, no ads, no sound.">
+<link rel="canonical" href="https://oddlarkpress.com/games/the-big-neigh/">
+<meta property="og:title" content="The Big Neigh · A free word game for kids 8–12">
+<meta property="og:description" content="One horse neighed so hard, the words blew right off three true stories. Put them back.">
+<meta property="og:image" content="https://oddlarkpress.com/games/the-big-neigh/share.jpg">
+<meta property="og:url" content="https://oddlarkpress.com/games/the-big-neigh/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF3E4">
+<link rel="icon" href="arte/icon-180.png">
+<link rel="preload" as="image" href="arte/neigh.jpg">
+<link rel="stylesheet" href="juego.css">
+</head>
+<body>
+<main id="app" data-screen="title">
+
+  <section id="title" aria-labelledby="gname">
+    <img class="tab" src="arte/oddlark-tab.svg" alt="Oddlark" width="124" height="40">
+    <button id="horse" aria-label="Make the horse neigh again"><img src="arte/neigh.jpg" alt="A brown horse neighing with its mouth wide open" width="1300" height="1627"></button>
+    <div class="ttl">
+      <h1 id="gname" aria-label="The Big Neigh"></h1>
+      <p class="pitch">One horse neighed so hard, the words blew right off <b>three true stories</b>. Put them back.</p>
+      <div class="row"><button class="btn go" id="start">Play</button><button class="btn quiet" id="restart" hidden>Start over</button></div>
+      <div class="under"><button class="calm" id="calm" aria-pressed="false">Less movement: <b>off</b></button><a class="calm" href="../index.html">All games</a><a class="calm" href="../privacy/index.html">Privacy</a></div>
+    </div>
+  </section>
+
+  <section id="play" hidden aria-label="Puzzle">
+    <div id="scene" aria-hidden="true"><img id="pic" alt=""><img id="side" alt=""><img id="twin" alt=""></div>
+    <div id="card"><div id="cardin"></div></div>
+    <div id="chip" role="status" aria-live="polite"></div>
+    <div id="board" role="group" aria-label="Letter pile. Swipe across letters that touch, or tap them one by one."></div>
+  </section>
+
+  <section id="end" hidden aria-labelledby="endh">
+    <div class="ewrap">
+      <h2 id="endh">The words are back. <span>The horse is sorry.</span></h2>
+      <div class="prints" id="prints"></div>
+      <p class="pitch" id="tally"></p>
+      <div class="row"><button class="btn go" id="again">Play again</button><span class="small">The letters will land in new places.</span></div>
+      <div class="book">
+        <img src="arte/cover.jpg" alt="Cover of the book Horse Word Puzzles for Kids" width="900" height="1165">
+        <div><p><b>We also make this book.</b> It has 50 different puzzles: giant crosswords, secret codes and a locked stable to escape from.</p>
+        <button class="btn quiet" data-grown>For grown-ups</button></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<div id="fly" aria-hidden="true"></div>
+
+<dialog id="grown" aria-labelledby="gh">
+  <button class="x" data-close aria-label="Close">×</button>
+  <div id="gate">
+    <h2 id="gh">Grown-ups only</h2>
+    <p>This part leads out of the game. To open it, type the answer:</p>
+    <form id="gform" autocomplete="off"><label for="gin" id="gq"></label><input id="gin" inputmode="numeric" maxlength="4"><button class="btn go">Open</button></form>
+    <p class="small" id="gmsg" role="status"></p>
+  </div>
+  <div id="inside" hidden>
+    <p class="ad">Advertisement</p>
+    <h2>Horse Word Puzzles for Kids</h2>
+    <p>Oddlark Press made this game, and this book too. 50 full-color puzzles for ages 8–12, each with a true fact inside.</p>
+    <p><a class="btn go" id="amz" href="https://www.amazon.com/dp/B0HXYXKX97" target="_blank" rel="noopener noreferrer">See it on Amazon</a> <a class="btn quiet" href="https://oddlarkpress.com/books/horse-word-puzzles-for-kids/" target="_blank" rel="noopener noreferrer">Look inside</a></p>
+    <h3>About this game</h3>
+    <p>No sign-up, no names, no ads from anyone else, no purchases, no tracking. The game remembers where the player stopped, and only on this device.</p><p><a href="../privacy/index.html">Privacy in our games</a></p>
+    <p><button class="btn quiet" id="erase">Erase saved progress</button></p>
+    <h3>Where the facts come from</h3>
+    <ul id="src"></ul>
+  </div>
+</dialog>
+<script src="datos.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
